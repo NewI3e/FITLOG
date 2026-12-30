@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Geist, Geist_Mono, Oswald } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import { FitLogProvider } from "./context/FitLogContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,10 +34,12 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} ${oswald.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#0d0e11] text-white">
-        <Suspense fallback={<div className="h-16 w-full bg-[#111111] border-b border-white/10" />}>
-          <Navbar />
-        </Suspense>
-        {children}
+        <FitLogProvider>
+          <Suspense fallback={<div className="h-16 w-full bg-[#111111] border-b border-white/10" />}>
+            <Navbar />
+          </Suspense>
+          {children}
+        </FitLogProvider>
       </body>
     </html>
   );

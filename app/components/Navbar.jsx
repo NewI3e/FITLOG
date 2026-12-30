@@ -3,14 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useFitLog } from "../context/FitLogContext";
 
 const NAV_LINKS = [
   { label: "Workouts", href: "/" },
   { label: "My Plan", href: "/my-plan" },
 ];
 
-export default function Navbar({ planCount = 0, savedCount = 0 }) {
+export default function Navbar() {
   const pathname = usePathname();
+  const { todayPlan, savedWorkouts } = useFitLog();
+  const planCount = todayPlan.length;
+  const savedCount = savedWorkouts.length;
 
   return (
     <header className="w-full bg-[#111111] border-b border-white/10">
@@ -63,23 +67,29 @@ export default function Navbar({ planCount = 0, savedCount = 0 }) {
 
         {/* Right: Plan & Saved Status Badges */}
         <div className="navbar-end gap-4 sm:gap-5">
-          <div className="flex items-center gap-2">
+          <Link
+            href="/my-plan"
+            className="flex items-center gap-2 hover:opacity-85 transition-opacity"
+          >
             <span className="text-xs sm:text-sm text-zinc-300 font-medium">
               Plan
             </span>
             <span className="badge badge-sm rounded-full bg-[#ccff00] text-black border-none font-bold min-w-6 h-6 px-1.5">
               {planCount}
             </span>
-          </div>
+          </Link>
 
-          <div className="flex items-center gap-2">
+          <Link
+            href="/my-plan"
+            className="flex items-center gap-2 hover:opacity-85 transition-opacity"
+          >
             <span className="text-xs sm:text-sm text-zinc-300 font-medium">
               Saved
             </span>
             <span className="badge badge-sm badge-outline rounded-full border-zinc-600 text-zinc-300 font-medium min-w-6 h-6 px-1.5">
               {savedCount}
             </span>
-          </div>
+          </Link>
         </div>
       </nav>
     </header>

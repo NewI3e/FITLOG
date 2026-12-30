@@ -4,15 +4,16 @@ import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useFitLog } from "../../context/FitLogContext";
 
 const FITLOG_API = "https://api.api-store.workers.dev/api/fitlog";
 
 function WorkoutDetailContent() {
   const { id } = useParams();
+  const { addToPlan, saveForLater } = useFitLog();
   const [workout, setWorkout] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [toastMessage, setToastMessage] = useState(null);
 
   useEffect(() => {
     if (!id) return;
@@ -42,13 +43,6 @@ function WorkoutDetailContent() {
       active = false;
     };
   }, [id]);
-
-  const showToast = (msg) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 2500);
-  };
 
   if (loading) {
     return (
@@ -184,7 +178,7 @@ function WorkoutDetailContent() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => showToast(`Added "${workout.name}" to today's plan`)}
+              onClick={() => addToPlan(workout)}
               className="btn bg-[#ccff00] hover:bg-[#b8e600] text-black border-none font-bold text-xs sm:text-sm rounded-lg px-5 h-11 min-h-11 inline-flex items-center gap-2 shadow-none"
             >
               <svg
@@ -201,7 +195,7 @@ function WorkoutDetailContent() {
 
             <button
               type="button"
-              onClick={() => showToast(`Saved "${workout.name}" for later`)}
+              onClick={() => saveForLater(workout)}
               className="btn btn-outline border-white/15 hover:border-white/30 hover:bg-white/5 text-white font-medium text-xs sm:text-sm rounded-lg px-5 h-11 min-h-11 inline-flex items-center gap-2"
             >
               <svg
@@ -225,14 +219,6 @@ function WorkoutDetailContent() {
         </div>
       </div>
 
-      {/* Toast Notification */}
-      {toastMessage && (
-        <div className="toast toast-end toast-bottom z-50">
-          <div className="alert bg-[#16171b] border border-[#ccff00]/40 text-white text-sm shadow-lg">
-            <span>{toastMessage}</span>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
